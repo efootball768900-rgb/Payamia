@@ -1,0 +1,31 @@
+
+import { Client, Databases, ID, Query }
+from "https://cdn.jsdelivr.net/npm/appwrite@17.0.0/+esm";
+
+const client = new Client()
+  .setEndpoint("https://fra.cloud.appwrite.io/v1")
+  .setProject("6b26f7a5001cfc535562");
+
+const databases = new Databases(client);
+
+const DATABASE_ID = "6b26f803002a62e5611d";
+const COLLECTION_ID = "شناسه_مجموعه_Messages";
+
+// ارسال پیام
+async function sendMessage(message) {
+  return await databases.createDocument(
+    DATABASE_ID,
+    COLLECTION_ID,
+    ID.unique(),
+    { message }
+  );
+}
+
+// دریافت پیام‌ها
+async function getMessages() {
+  return await databases.listDocuments(
+    DATABASE_ID,
+    COLLECTION_ID,
+    [Query.orderDesc("$createdAt")]
+  );
+}

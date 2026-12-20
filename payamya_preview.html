@@ -1,83 +1,259 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>پیامیا</title>
 <style>
-:root{--blue:#1677e8;--deep:#0757b8;--pale:#eaf4ff;--ink:#17263c;--muted:#73839a}
-*{box-sizing:border-box}body{margin:0;background:#f3f7fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-.app{max-width:520px;min-height:100vh;margin:auto;background:#fff;display:flex;flex-direction:column;box-shadow:0 0 28px #17365d12}
-header{background:linear-gradient(135deg,#1685f7,#0758bd);color:white;padding:22px 18px 17px;border-radius:0 0 22px 22px}
-.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:800}.tag{font-size:11px;opacity:.9;margin-top:5px}
-.round{border:0;background:#ffffff25;color:white;width:42px;height:42px;border-radius:14px;font-size:23px}
-.search{margin-top:18px;background:#ffffff23;border:1px solid #ffffff44;border-radius:13px;padding:12px 14px;color:white;width:100%;outline:none;font-size:14px}
-.search::placeholder{color:#e4f1ff}
-.tabs{display:flex;gap:8px;padding:14px 15px 5px}.tab{border:0;background:#f0f5fb;color:#65758a;padding:10px 16px;border-radius:20px;font-size:13px}.tab.active{background:var(--pale);color:var(--deep);font-weight:bold}
-.section{padding:10px 16px 6px;font-size:14px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
-.online{display:flex;gap:13px;overflow:auto;padding:8px 15px 14px}
-.person{min-width:61px;text-align:center;font-size:11px;color:#53657d}
-.avatar{width:49px;height:49px;border-radius:17px;background:#dcecff;color:#1268ca;display:grid;place-items:center;margin:0 auto 6px;font-weight:bold;font-size:17px;position:relative;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}.dot{position:absolute;width:12px;height:12px;border:2px solid white;background:#22c579;border-radius:50%;bottom:0;left:0}
-.list{padding:0 10px 90px}.chat{display:flex;gap:12px;align-items:center;padding:13px 7px;border-bottom:1px solid #eef2f7;cursor:pointer}
-.chat .avatar{width:53px;height:53px;flex-shrink:0;margin:0}.info{min-width:0;flex:1}.name{font-weight:bold;font-size:14px;margin-bottom:7px}.preview{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:10px;color:#8a9ab0;align-self:flex-start;padding-top:4px}
-.badge{background:var(--blue);color:white;border-radius:20px;padding:3px 7px;font-size:10px;margin-top:7px;display:inline-block}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:1px solid #edf1f7;display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:3}
-nav button{border:0;background:none;color:#8493a8;font-size:11px;display:grid;gap:4px;justify-items:center}nav button span{font-size:20px}nav button.sel{color:var(--blue);font-weight:bold}
-.fab{position:fixed;bottom:83px;left:max(calc((100vw - 480px)/2 + 20px),20px);background:var(--blue);color:white;border:0;border-radius:17px;width:54px;height:54px;font-size:28px;box-shadow:0 8px 20px #1677e84a;z-index:2}
-.screen{display:none;flex:1}.screen.show{display:block}
-.chathead{background:var(--blue);color:white;padding:13px;display:flex;align-items:center;gap:10px}.back{border:0;background:none;color:white;font-size:24px}.chathead .avatar{margin:0;width:42px;height:42px;background:#ffffff30;color:white}.chatbody{height:calc(100vh - 190px);overflow:auto;padding:16px;background:#f5f9ff}.bubble{max-width:78%;padding:11px 13px;border-radius:15px;margin:9px 0;font-size:13px;line-height:1.7;background:white;box-shadow:0 2px 8px #18395b0c}.mine{background:#dceeff;margin-right:auto;border-bottom-left-radius:4px}.theirs{margin-left:auto;border-bottom-right-radius:4px}.composer{display:flex;gap:8px;padding:11px;background:white;border-top:1px solid #edf1f7}.composer input{flex:1;min-width:0;border:0;background:#f1f5fa;border-radius:14px;padding:12px;outline:none}.send{border:0;background:var(--blue);color:white;border-radius:13px;padding:0 17px;font-size:17px}
-.panel{padding:20px 17px}.panel h3{margin-top:5px}.field{width:100%;padding:13px;border:1px solid #dce5f0;border-radius:12px;margin:8px 0 13px;font:14px Tahoma;outline-color:var(--blue)}.primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 18px;font:14px Tahoma;width:100%}.hint{color:var(--muted);font-size:12px;line-height:1.8}
-#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#193451;color:white;padding:10px 15px;border-radius:12px;font-size:12px;display:none;z-index:5;white-space:nowrap}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#eef5ff;color:#17345c;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ background:#1769e0;color:white;padding:20px;
+ text-align:center;font-size:25px;font-weight:bold;
+}
+.container{
+ max-width:500px;margin:25px auto;padding:15px;
+}
+.card{
+ background:white;padding:22px;border-radius:18px;
+ box-shadow:0 5px 20px #bdd2ef;
+}
+h2{text-align:center;color:#1769e0}
+input,button{
+ width:100%;padding:14px;margin:7px 0;
+ border-radius:10px;font-size:15px;
+}
+input{border:1px solid #c6d8ef}
+button{
+ border:0;background:#1769e0;color:white;
+ font-weight:bold;cursor:pointer;
+}
+button.secondary{background:#e5efff;color:#1769e0}
+#chat{display:none}
+#messages{
+ height:320px;overflow-y:auto;
+ background:#f2f7ff;padding:12px;
+ border-radius:12px;margin:12px 0;
+}
+.msg{
+ background:#dceaff;padding:10px 13px;
+ border-radius:12px;margin:8px 0;
+ overflow-wrap:anywhere;
+}
+.mine{background:#1769e0;color:white;margin-right:35px}
+.other{margin-left:35px}
+.small{font-size:12px;color:#7790ad;text-align:center}
+#status{font-size:13px;text-align:center;color:#1769e0}
 </style>
 </head>
 <body>
-<div class="app">
-<header>
- <div class="top"><div><div class="brand">پیامیا</div><div class="tag">پیام‌رسان ایرانی و کاربردی</div></div><button class="round" onclick="showProfile()">👤</button></div>
- <input class="search" id="search" placeholder="جست‌وجوی گفت‌وگو..." oninput="filterChats()">
-</header>
-<div id="home" class="screen show">
- <div class="tabs"><button class="tab active">همه</button><button class="tab">خوانده‌نشده</button><button class="tab">گروه‌ها</button></div>
- <div class="section">آنلاین‌ها <span style="color:#8b9bb0;font-size:11px;font-weight:normal">وضعیت نمونه</span></div>
- <div class="online" id="online"></div>
- <div class="section">گفت‌وگوها <span style="color:#1677e8;font-size:11px">پیام‌های اخیر</span></div>
- <div class="list" id="chats"></div>
- <button class="fab" onclick="showAdd()">＋</button>
+
+<header>💬 پیامیا</header>
+
+<div class="container">
+<div class="card" id="login">
+<h2>خوش آمدی به پیامیا</h2>
+<input id="name" placeholder="نام شما (برای ثبت‌نام)">
+<input id="email" type="email" placeholder="ایمیل">
+<input id="password" type="password" placeholder="رمز عبور">
+<button onclick="register()">ثبت‌نام</button>
+<button class="secondary" onclick="loginUser()">ورود به حساب</button>
+<p id="status"></p>
 </div>
-<div id="conversation" class="screen">
- <div class="chathead"><button class="back" onclick="goHome()">‹</button><div class="avatar" id="activeAvatar">م</div><div><b id="activeName">نام کاربر</b><div style="font-size:11px;opacity:.85" id="activeStatus">آفلاین</div></div></div>
- <div class="chatbody" id="messages"></div>
- <div class="composer"><button class="send" onclick="document.getElementById('photo').click()">＋</button><input id="messageInput" placeholder="پیامت را بنویس..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="send" onclick="sendMessage()">➤</button><input type="file" id="photo" accept="image/*" hidden onchange="sendPhoto(event)"></div>
+
+<div class="card" id="chat">
+<h2>چت پیامیا</h2>
+<p id="myid" class="small"></p>
+<input id="receiver" placeholder="شناسه کاربر مقابل">
+<button onclick="openChat()">شروع گفت‌وگو</button>
+<div id="messages"></div>
+<input id="message" placeholder="پیامت را بنویس...">
+<button onclick="sendMessage()">ارسال پیام</button>
+<button class="secondary" onclick="logout()">خروج از حساب</button>
+<p id="chatstatus"></p>
 </div>
-<div id="add" class="screen"><div class="panel"><button class="back" style="color:#1677e8" onclick="goHome()">‹ بازگشت</button><h3>افزودن کاربر</h3><p class="hint">شماره و نام مخاطب را وارد کن. در این نسخه، مخاطب فقط روی همین دستگاه به فهرست نمونه اضافه می‌شود.</p><input class="field" id="newName" placeholder="نام کاربر"><input class="field" id="newPhone" placeholder="شماره تلفن" inputmode="tel"><button class="primary" onclick="addUser()">افزودن به گفت‌وگوها</button></div></div>
-<div id="profile" class="screen"><div class="panel"><button class="back" style="color:#1677e8" onclick="goHome()">‹ بازگشت</button><h3>پروفایل من</h3><div class="avatar" id="myAvatar" style="width:82px;height:82px;font-size:25px;margin:15px 0">م</div><label class="hint">عکس پروفایل</label><input class="field" type="file" accept="image/*" onchange="setMyPhoto(event)"><label class="hint">نام نمایشی</label><input class="field" id="myName" value="کاربر پیامیا"><button class="primary" onclick="saveProfile()">ذخیره تغییرات</button><p class="hint">ورود با شماره و کد پیامکی در نسخه متصل به سرور فعال خواهد شد.</p></div></div>
-<nav><button class="sel" onclick="goHome()"><span>💬</span>گفت‌وگوها</button><button onclick="showAdd()"><span>➕</span>افزودن</button><button onclick="showProfile()"><span>👤</span>پروفایل</button></nav>
-</div><div id="toast"></div>
-<script>
-let users=[
-{id:1,name:"علی رضایی",phone:"09120000001",online:true,preview:"سلام! خوبی؟",time:"۱۰:۲۴",unread:2,initial:"ع"},
-{id:2,name:"سارا محمدی",phone:"09120000002",online:true,preview:"عکس رو دیدی؟",time:"دیروز",unread:0,initial:"س"},
-{id:3,name:"محمد",phone:"09120000003",online:false,preview:"باشه، ممنون",time:"دوشنبه",unread:0,initial:"م"},
-{id:4,name:"نگار",phone:"09120000004",online:false,preview:"بعداً صحبت می‌کنیم",time:"یکشنبه",unread:0,initial:"ن"}];
-let threads={1:[{from:"them",text:"سلام! خوبی؟"},{from:"me",text:"سلام، ممنون! تو خوبی؟"}],2:[{from:"them",text:"عکس رو دیدی؟"}],3:[{from:"them",text:"باشه، ممنون"}],4:[{from:"them",text:"بعداً صحبت می‌کنیم"}]};
-let active=null, nextId=5, myPhoto="";
-function avatar(u){return `<div class="avatar">${u.photo?`<img src="${u.photo}">`:u.initial||u.name[0]}${u.online?'<i class="dot"></i>':''}</div>`}
-function render(){document.getElementById("online").innerHTML=users.filter(u=>u.online).map(u=>`<div class="person" onclick="openChat(${u.id})">${avatar(u)}${u.name.split(" ")[0]}</div>`).join("");document.getElementById("chats").innerHTML=users.map(u=>`<div class="chat" data-name="${u.name}" onclick="openChat(${u.id})">${avatar(u)}<div class="info"><div class="name">${u.name}</div><div class="preview">${u.preview||"شروع گفت‌وگو"}</div></div><div class="meta">${u.time||""}${u.unread?`<div class="badge">${u.unread}</div>`:""}</div></div>`).join("")}
-function hide(){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show"))}
-function goHome(){hide();document.getElementById("home").classList.add("show")}
-function showAdd(){hide();document.getElementById("add").classList.add("show")}
-function showProfile(){hide();document.getElementById("profile").classList.add("show")}
-function openChat(id){active=users.find(u=>u.id===id);if(!active)return;active.unread=0;hide();document.getElementById("conversation").classList.add("show");document.getElementById("activeName").textContent=active.name;document.getElementById("activeStatus").textContent=active.online?"آنلاین":"آخرین بازدید مشخص نیست";document.getElementById("activeAvatar").textContent=active.initial;document.getElementById("activeAvatar").innerHTML=active.photo?`<img src="${active.photo}">`:active.initial;drawMessages();render()}
-function drawMessages(){let arr=threads[active.id]||[];document.getElementById("messages").innerHTML=arr.map(m=>`<div class="bubble ${m.from==="me"?"mine":"theirs"}">${m.photo?`<img src="${m.photo}" style="max-width:100%;border-radius:9px">`:escapeHtml(m.text)}</div>`).join("");let b=document.getElementById("messages");b.scrollTop=b.scrollHeight}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function sendMessage(){let i=document.getElementById("messageInput"),t=i.value.trim();if(!t||!active)return;threads[active.id]??=[];threads[active.id].push({from:"me",text:t});active.preview=t;active.time="اکنون";i.value="";drawMessages();render()}
-function sendPhoto(e){let f=e.target.files[0];if(!f||!active)return;let r=new FileReader();r.onload=()=>{threads[active.id]??=[];threads[active.id].push({from:"me",photo:r.result});active.preview="📷 عکس";drawMessages();render()};r.readAsDataURL(f);e.target.value=""}
-function addUser(){let name=document.getElementById("newName").value.trim(),phone=document.getElementById("newPhone").value.trim();if(!name||!phone){toast("نام و شماره را وارد کن");return}if(users.some(u=>u.phone===phone)){toast("این شماره در فهرست نمونه وجود دارد");return}let u={id:nextId++,name,phone,online:false,preview:"شروع گفت‌وگو",time:"اکنون",unread:0,initial:name[0]};users.unshift(u);threads[u.id]=[];document.getElementById("newName").value="";document.getElementById("newPhone").value="";render();openChat(u.id)}
-function setMyPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{myPhoto=r.result;document.getElementById("myAvatar").innerHTML=`<img src="${myPhoto}">`};r.readAsDataURL(f)}
-function saveProfile(){let n=document.getElementById("myName").value.trim();if(!n){toast("نام را وارد کن");return}document.getElementById("myAvatar").textContent=n[0];if(myPhoto)document.getElementById("myAvatar").innerHTML=`<img src="${myPhoto}">`;toast("تغییرات در پیش‌نمایش اعمال شد")}
-function filterChats(){let q=document.getElementById("search").value.toLowerCase();document.querySelectorAll(".chat").forEach(c=>c.style.display=c.dataset.name.toLowerCase().includes(q)?"flex":"none")}
-function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2200)}
-render();
+</div>
+
+<script type="module">
+import {
+ Client, Account, Databases, ID, Query
+} from "https://cdn.jsdelivr.net/npm/appwrite@17.0.0/+esm";
+
+const ENDPOINT = "https://fra.cloud.appwrite.io/v1";
+const PROJECT_ID = "6b26f7a5001cfc535562";
+const DATABASE_ID = "6b26f803002a62e5611d";
+
+// این مقدار باید با شناسه واقعی مجموعه Messages عوض شود
+const COLLECTION_ID = "YOUR_COLLECTION_ID";
+
+const client = new Client()
+ .setEndpoint(ENDPOINT)
+ .setProject(PROJECT_ID);
+
+const account = new Account(client);
+const db = new Databases(client);
+
+let currentUser = null;
+let currentConversation = null;
+let unsubscribe = null;
+
+const $ = id => document.getElementById(id);
+
+function status(text){
+ $("status").textContent = text;
+}
+
+async function register(){
+ try{
+  status("در حال ثبت‌نام...");
+  await account.create(
+   ID.unique(),
+   $("email").value.trim(),
+   $("password").value,
+   $("name").value.trim()
+  );
+  await loginUser();
+ }catch(e){
+  status("خطا: " + e.message);
+ }
+}
+
+async function loginUser(){
+ try{
+  status("در حال ورود...");
+  await account.createEmailPasswordSession(
+   $("email").value.trim(),
+   $("password").value
+  );
+  await showChat();
+ }catch(e){
+  status("خطا: " + e.message);
+ }
+}
+
+async function showChat(){
+ try{
+  currentUser = await account.get();
+  $("login").style.display = "none";
+  $("chat").style.display = "block";
+  $("myid").textContent = "شناسه شما: " + currentUser.$id;
+  $("chatstatus").textContent = "متصل به حساب کاربری";
+ }catch(e){
+  $("chatstatus").textContent = e.message;
+ }
+}
+
+window.openChat = async function(){
+ const receiver = $("receiver").value.trim();
+ if(!receiver) return alert("شناسه کاربر را وارد کن");
+ if(receiver === currentUser.$id) return alert("شناسه خودت را وارد نکن");
+
+ const ids = [currentUser.$id, receiver].sort();
+ currentConversation = ids.join("_");
+
+ if(unsubscribe){
+  unsubscribe();
+  unsubscribe = null;
+ }
+
+ $("messages").innerHTML = "";
+ await loadMessages();
+
+ unsubscribe = client.subscribe(
+  "databases." + DATABASE_ID +
+  ".collections." + COLLECTION_ID + ".documents",
+  response => {
+   const doc = response.payload;
+   if(doc && doc.conversationId === currentConversation){
+    loadMessages();
+   }
+  }
+ );
+
+ $("chatstatus").textContent = "گفت‌وگو آماده است";
+};
+
+async function loadMessages(){
+ try{
+  const result = await db.listDocuments(
+   DATABASE_ID,
+   COLLECTION_ID,
+   [
+    Query.equal("conversationId", currentConversation),
+    Query.limit(100)
+   ]
+  );
+
+  const area = $("messages");
+  area.innerHTML = "";
+
+  result.documents.sort((a,b)=>
+   a.$createdAt.localeCompare(b.$createdAt)
+  );
+
+  result.documents.forEach(doc=>{
+   const div = document.createElement("div");
+   div.className = "msg " +
+    (doc.senderId === currentUser.$id ? "mine" : "other");
+   div.textContent = doc.message;
+   area.appendChild(div);
+  });
+
+  area.scrollTop = area.scrollHeight;
+ }catch(e){
+  $("chatstatus").textContent = "خطای دریافت پیام: " + e.message;
+ }
+}
+
+window.sendMessage = async function(){
+ const text = $("message").value.trim();
+
+ if(!currentConversation)
+  return alert("اول گفت‌وگو را شروع کن");
+
+ if(!text) return;
+
+ const receiver = $("receiver").value.trim();
+
+ try{
+  await db.createDocument(
+   DATABASE_ID,
+   COLLECTION_ID,
+   ID.unique(),
+   {
+    conversationId: currentConversation,
+    senderId: currentUser.$id,
+    receiverId: receiver,
+    message: text
+   }
+  );
+
+  $("message").value = "";
+  await loadMessages();
+ }catch(e){
+  $("chatstatus").textContent = "خطای ارسال: " + e.message;
+ }
+};
+
+window.logout = async function(){
+ try{
+  if(unsubscribe) unsubscribe();
+  await account.deleteSession("current");
+  location.reload();
+ }catch(e){
+  alert(e.message);
+ }
+};
+
+try{
+ await showChat();
+}catch(e){
+ status("برای ورود، اطلاعات حساب را وارد کن");
+}
 </script>
-</body></html>
+</body>
+</html>
